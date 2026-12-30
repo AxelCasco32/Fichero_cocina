@@ -30,6 +30,7 @@ function crearApp() {
   app.use('/api/dispositivos', requireAuth, require('./routes/dispositivos'));
   app.use('/api/operadores', requireAuth, requireRol('admin'), require('./routes/operadores'));
   app.use('/api/auditoria', requireAuth, requireRol('admin'), require('./routes/auditoria'));
+  app.use('/api/consumo', requireAuth, requireRol('admin'), require('./routes/consumo'));
 
   app.use('/api', (_req, res) => res.status(404).json({ error: 'Ruta no encontrada' }));
 

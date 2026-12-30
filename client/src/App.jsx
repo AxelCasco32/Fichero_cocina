@@ -10,6 +10,8 @@ import Comensales from './pages/Comensales.jsx';
 import Reportes from './pages/Reportes.jsx';
 import Equipos from './pages/Equipos.jsx';
 import Operadores from './pages/Operadores.jsx';
+import Consumo from './pages/Consumo.jsx';
+import Auditoria from './pages/Auditoria.jsx';
 import './layout.css';
 
 const iniciales = (nombre = '') =>
@@ -59,6 +61,8 @@ const MENU = [
   { to: '/reportes', texto: 'Reportes', icono: 'reportes' },
   { to: '/equipos', texto: 'Equipos', icono: 'equipos' },
   { to: '/operadores', texto: 'Operadores', icono: 'operadores', soloAdmin: true },
+  { to: '/consumo', texto: 'Consumo y costos', icono: 'costos', soloAdmin: true },
+  { to: '/auditoria', texto: 'Auditoría', icono: 'historial', soloAdmin: true },
 ];
 
 function Layout({ children }) {
@@ -135,6 +139,8 @@ export default function App() {
           <Route path="/reportes" element={<Reportes />} />
           <Route path="/equipos" element={<Equipos />} />
           {esAdmin && <Route path="/operadores" element={<Operadores />} />}
+          {esAdmin && <Route path="/consumo" element={<Consumo />} />}
+          {esAdmin && <Route path="/auditoria" element={<Auditoria />} />}
           <Route path="*" element={<Navigate to="/monitor" replace />} />
         </Routes>
       </Layout>
